@@ -115,7 +115,10 @@ export function KanjiCard({
 
     const playPromise = audio.play();
     if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(markError);
+      // Stopping or switching while it buffers is not a failure.
+      playPromise.catch((reason: unknown) => {
+        if ((reason as Error | null)?.name !== 'AbortError') markError();
+      });
     }
   }
 

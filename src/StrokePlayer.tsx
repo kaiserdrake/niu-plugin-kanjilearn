@@ -187,7 +187,9 @@ export function StrokePlayer({
     }
     const playPromise = video.play();
     if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
+      playPromise.catch((reason: unknown) => {
+        // Pausing or leaving before playback starts is not a failure.
+        if ((reason as Error | null)?.name === 'AbortError') return;
         setVideoFailed(true);
         startTimedPlayback();
       });

@@ -2,6 +2,10 @@ import { existsSync } from 'node:fs';
 import { cp, rm } from 'node:fs/promises';
 import { build } from 'esbuild';
 
+if (!existsSync('public/data/index.json')) {
+  console.error('public/data is missing. Generate it first: python3 -I tools/build-data.py');
+  process.exit(1);
+}
 await rm('dist', { recursive: true, force: true });
 await cp('public', 'dist', { recursive: true });
 await cp('src/style.css', 'dist/assets/style.css');
