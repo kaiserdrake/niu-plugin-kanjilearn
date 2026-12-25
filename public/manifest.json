@@ -1,0 +1,27 @@
+{
+  "id": "kanjilearn",
+  "name": "Kanji Learn",
+  "version": "1.0.0",
+  "apiVersion": 2,
+  "description": "Learn and quiz 1,235 kanji",
+  "entry": "index.html",
+  "domains": ["PERSONAL", "WORK", "EXTRAS"],
+  "capabilities": ["ade:cards", "storage", "files:save"],
+  "network": ["https://media.kanjialive.com"],
+  "commands": [{
+    "id": "kanji", "slash": "/kanji", "title": "Study kanji",
+    "args": {
+      "hint": "[show|next|quiz]",
+      "choices": [
+        { "value": "show", "title": "Show the current kanji" },
+        { "value": "next", "title": "Mark learnt and show the next kanji" },
+        { "value": "quiz", "title": "Quiz learnt kanji" }
+      ]
+    }
+  }],
+  "surfaces": [
+    { "id": "kanji", "type": "card" },
+    { "id": "quiz", "type": "card" },
+    { "id": "settings", "type": "settings" }
+  ]
+}

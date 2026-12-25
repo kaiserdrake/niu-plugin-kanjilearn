@@ -1,0 +1,810 @@
+/* Kanji Learn — KanjiCard, StrokePlayer, QuizCard & Settings styles
+ * Uses 9hub --hub-* theme tokens with host-matched fallbacks for light/dark themes.
+ * Breakpoints use container queries at 520px (2 cols) and 900px (4 cols).
+ */
+
+:root {
+  /* 9hub currently omits fontFamily in PluginProvider's theme payload, so --hub-font-family
+   * is unset in live frames; default to 9hub's own monospace stack from apps/web/src/index.css. */
+  --kc-font-mono: "JetBrainsMono Nerd Font", "JetBrainsMono Nerd Font Mono", "JetBrainsMono NF", "JetBrainsMono NFM", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --kc-label: var(--hub-green, #50a14f);
+  --kc-divider: var(--hub-border-subtle, var(--hub-border, #d0d0d6));
+  --kc-border: var(--hub-border, #d0d0d6);
+  --kc-surface-hover: var(--hub-bg-elevated, rgba(128, 128, 128, 0.1));
+  --kc-focus: var(--hub-blue, #4078f2);
+  --kc-error: var(--hub-red, #d93f33);
+  --kc-text-primary: var(--hub-text-primary, #383a42);
+  --kc-text-secondary: var(--hub-text-secondary, #5c606b);
+  --kc-text-muted: var(--hub-text-muted, #7c808c);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  color: var(--kc-text-primary);
+  background: transparent;
+  font-family: var(--hub-font-family, var(--kc-font-mono));
+  font-size: var(--hub-font-size, 12px);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  padding: 0;
+}
+
+.kc-message {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--kc-text-secondary);
+}
+
+/* Loading spinner (initial HTML flash + async surface loading) */
+.kc-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 112px;
+  padding: 16px 12px;
+  color: var(--kc-text-muted);
+}
+
+.kc-loading-compact {
+  min-height: 58px;
+}
+
+.kc-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--kc-divider);
+  border-top-color: var(--kc-focus);
+  animation: kc-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.kc-loading-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes kc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Card text is smaller than 9hub's, but never below 10px. */
+.kc-root,
+.qz-root {
+  font-size: max(10.5px, calc(var(--hub-font-size, 12px) * 0.84));
+  line-height: 1.3;
+  padding: 8px 10px;
+}
+
+/* Container query root */
+.kc-root {
+  container-type: inline-size;
+  container-name: kanji-card;
+  width: 100%;
+  padding: 3px 8px;
+}
+
+.kc-card {
+  width: 100%;
+}
+
+/* Default (< 520px): 1 column */
+.kc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  align-items: start;
+}
+
+/* Typography & labels */
+.kc-label {
+  margin: 0 0 1px;
+  font-size: max(10px, 0.92em);
+  font-weight: 600;
+  color: var(--kc-label);
+  line-height: 1.2;
+  display: block;
+}
+
+.kc-value {
+  margin: 0;
+  color: var(--kc-text-primary);
+  word-break: break-word;
+}
+
+.kc-field {
+  margin-bottom: 4px;
+}
+
+.kc-field:last-child {
+  margin-bottom: 0;
+}
+
+.kc-divider {
+  height: 1px;
+  background: var(--kc-divider);
+  margin: 3px 0;
+}
+
+/* Column 1: Compact kanji + playback controls */
+.kc-col-kanji {
+  display: flex;
+  flex-direction: column;
+}
+
+.kc-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.kc-stage {
+  position: relative;
+  width: 100%;
+  max-width: 76px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kc-kanji-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  color: var(--kc-text-primary);
+}
+
+/* Packaged handwriting videos are black strokes on white. */
+.kc-kanji-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 5px;
+}
+
+.kc-hidden {
+  display: none;
+}
+
+.kc-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.kc-icon-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--kc-text-primary);
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.kc-icon-btn:hover:not(:disabled) {
+  background: var(--kc-surface-hover);
+  border-color: var(--kc-divider);
+}
+
+.kc-icon-btn:focus-visible {
+  outline: 2px solid var(--kc-focus);
+  outline-offset: 1px;
+}
+
+.kc-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.kc-ctrl-icon {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Column 2: Readings & Radical */
+.kc-col-readings {
+  display: flex;
+  flex-direction: column;
+}
+
+.kc-readings-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.kc-reading-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 5px;
+  align-items: baseline;
+}
+
+.kc-reading-row .kc-label {
+  margin: 0;
+}
+
+.kc-radical {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.kc-radical-glyph-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+  min-width: 20px;
+}
+
+.kc-radical-glyph {
+  width: 18px;
+  height: 19px;
+  display: block;
+  color: var(--kc-text-primary);
+}
+
+.kc-radical-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: max(10px, 0.85em);
+  color: var(--kc-text-secondary);
+}
+
+.kc-radical-strokes {
+  line-height: 1;
+}
+
+.kc-position-icon {
+  width: 10px;
+  height: 10px;
+  display: block;
+  color: var(--kc-text-primary);
+}
+
+.kc-radical-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.kc-radical-name {
+  color: var(--kc-text-primary);
+  margin-bottom: 1px;
+}
+
+.kc-radical-meaning {
+  color: var(--kc-text-secondary);
+  font-size: max(10px, 0.92em);
+  line-height: 1.2;
+}
+
+.kc-radical-mnemonic {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kc-derivation-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  color: var(--kc-text-primary);
+}
+
+.kc-error {
+  color: var(--kc-error);
+}
+
+/* Column 3: Compact Examples */
+.kc-examples-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 1px;
+}
+
+.kc-examples-head .kc-label {
+  margin-bottom: 0;
+}
+
+.kc-audio-disabled-note {
+  font-size: max(10px, 0.82em);
+  color: var(--kc-text-muted);
+}
+
+.kc-examples-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 10px;
+  max-height: 96px;
+  overflow-y: auto;
+}
+
+.kc-example-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 24px;
+}
+
+.kc-example-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.kc-example-ja {
+  color: var(--kc-text-primary);
+}
+
+.kc-example-en {
+  color: var(--kc-text-secondary);
+  font-size: max(10px, 0.92em);
+}
+
+.kc-audio-error {
+  color: var(--kc-error);
+  font-size: max(10px, 0.82em);
+}
+
+.kc-audio-btn {
+  appearance: none;
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--kc-text-primary);
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.kc-audio-btn:hover:not(:disabled) {
+  background: var(--kc-surface-hover);
+  border-color: var(--kc-divider);
+}
+
+.kc-audio-btn:focus-visible {
+  outline: 2px solid var(--kc-focus);
+  outline-offset: 1px;
+}
+
+.kc-audio-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.kc-audio-playing {
+  color: var(--kc-label);
+  background: var(--kc-surface-hover);
+  border-color: var(--kc-label);
+}
+
+.kc-audio-icon {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+/* Bottom stroke-order row */
+.kc-strokes-section {
+  border-top: 1px solid var(--kc-divider);
+  padding-top: 2px;
+}
+
+.kc-strokes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: -2px 0;
+}
+
+.kc-stroke-tile {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 3px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--kc-text-primary);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.kc-stroke-tile:hover {
+  background: var(--kc-surface-hover);
+  border-color: var(--kc-divider);
+}
+
+.kc-stroke-tile:focus-visible {
+  outline: 2px solid var(--kc-focus);
+  outline-offset: 1px;
+}
+
+.kc-stroke-active {
+  background: var(--kc-surface-hover);
+  border-color: var(--kc-label);
+}
+
+.kc-stroke-thumb {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Visually hidden text for screen readers */
+.kc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 2 columns: 520px - 719px */
+@container kanji-card (min-width: 520px) {
+  .kc-grid {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 6px 11px;
+  }
+
+  .kc-col-examples,
+  .kc-strokes-section {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 3 columns: 720px and wider (compact horizontal layout) */
+@container kanji-card (min-width: 720px) {
+  .kc-grid {
+    grid-template-columns:
+      92px
+      minmax(176px, 1fr)
+      minmax(280px, 1.6fr);
+    column-gap: 12px;
+    row-gap: 3px;
+  }
+
+  .kc-col-kanji {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .kc-col-readings {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .kc-col-examples {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .kc-strokes-section {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* Wide cards: show examples in two compact columns inside the bounded list */
+@container kanji-card (min-width: 920px) {
+  .kc-examples-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .kc-icon-btn,
+  .kc-audio-btn,
+  .kc-stroke-tile,
+  .kc-btn,
+  .st-file-btn {
+    transition: none;
+  }
+
+  .kc-spinner {
+    animation: none;
+    display: none;
+  }
+
+  .kc-loading-text {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
+/* Shared 9hub-style button (matches host "Turn off / Reload folder / Remove" buttons) */
+.kc-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--kc-text-primary);
+  background: var(--hub-bg-elevated, rgba(128, 128, 128, 0.12));
+  border: 1px solid var(--kc-border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+
+.kc-btn:hover:not(:disabled):not(.st-file-btn-disabled) {
+  opacity: 0.88;
+  border-color: var(--kc-text-muted);
+}
+
+.kc-btn:disabled,
+.st-file-btn-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.kc-btn:focus-visible,
+.qz-glyph:focus-visible,
+.st-file-input:focus-visible + .st-file-btn {
+  outline: 2px solid var(--kc-focus);
+  outline-offset: 1px;
+}
+
+.kc-btn[aria-pressed='true'] {
+  border-color: var(--kc-focus);
+  color: var(--kc-focus);
+  background: color-mix(in srgb, var(--kc-focus) 14%, var(--hub-bg-elevated, transparent));
+}
+
+.kc-btn-danger {
+  color: var(--kc-error);
+  border-color: color-mix(in srgb, var(--kc-error) 40%, var(--kc-border));
+}
+
+.kc-btn-danger:hover:not(:disabled) {
+  border-color: var(--kc-error);
+}
+
+/* Quiz card */
+.qz-root {
+  padding: 10px 12px;
+}
+
+.qz-root p {
+  margin: 0 0 6px;
+}
+
+.qz-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--kc-text-secondary);
+}
+
+.qz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 6px;
+  align-items: start;
+  margin: 0 0 9px;
+  padding: 0;
+  list-style: none;
+}
+
+.qz-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background: var(--hub-bg-chrome, transparent);
+  border: 1px solid var(--kc-divider);
+  border-radius: 8px;
+  text-align: center;
+  word-break: break-word;
+}
+
+.qz-glyph {
+  appearance: none;
+  width: 100%;
+  font: inherit;
+  font-size: 45px;
+  line-height: 1.2;
+  color: var(--kc-text-primary);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.qz-glyph:hover {
+  background: var(--kc-surface-hover);
+}
+
+.qz-answer {
+  width: 100%;
+  margin: 0;
+}
+
+.qz-answer dt {
+  font-size: max(10px, 0.85em);
+  font-weight: 600;
+  color: var(--kc-label);
+}
+
+.qz-answer dd {
+  margin: 0 0 3px;
+  color: var(--kc-text-primary);
+}
+
+.qz-rating {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.qz-rating .kc-btn {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: max(10px, 0.92em);
+  min-height: 24px;
+}
+
+.qz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+/* Settings page (lives inside 9hub's p-3 Plugin Configuration details panel) */
+.st-root {
+  font-size: max(12px, calc(var(--hub-font-size, 12px) * 0.86));
+  line-height: 1.45;
+  padding: 0;
+}
+
+.st-root p {
+  margin: 0 0 8px;
+}
+
+.st-intro {
+  color: var(--kc-text-secondary);
+  margin: 0 0 10px;
+}
+
+.st-domain {
+  color: var(--kc-text-primary);
+  font-weight: 600;
+}
+
+.st-section {
+  border-top: 1px solid var(--kc-divider);
+  padding: 10px 0;
+}
+
+.st-section:last-of-type {
+  padding-bottom: 2px;
+}
+
+.st-heading {
+  margin: 0 0 4px;
+  font-size: 1em;
+  font-weight: 600;
+  color: var(--kc-text-primary);
+  line-height: 1.35;
+}
+
+.st-desc {
+  color: var(--kc-text-secondary);
+  margin: 0 0 8px;
+}
+
+.st-file-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.st-file-name {
+  color: var(--kc-text-muted);
+  word-break: break-all;
+}
+
+.st-confirm {
+  margin-top: 8px;
+}
+
+.st-confirm .qz-actions {
+  margin-bottom: 0;
+}
+
+.st-status {
+  margin: 8px 0 0;
+  color: var(--kc-label);
+}
+
+.st-status.kc-error {
+  color: var(--kc-error);
+}

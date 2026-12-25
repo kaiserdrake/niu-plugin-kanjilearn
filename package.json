@@ -1,0 +1,23 @@
+{
+  "name": "niu-plugin-kanjilearn",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "build": "node scripts/build.mjs",
+    "check": "npm run build && 9hub-plugin check dist",
+    "pack": "npm run build && 9hub-plugin pack dist --out release"
+  },
+  "dependencies": {
+    "@9hub/plugin-sdk": "file:./vendor/9hub-plugin-sdk-2.0.0.tgz",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

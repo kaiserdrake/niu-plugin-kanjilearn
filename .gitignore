@@ -1,0 +1,7 @@
+node_modules/
+dist/
+release/
+
+# Generated from upstream: python3 -I tools/build-data.py
+public/data/
+__pycache__/

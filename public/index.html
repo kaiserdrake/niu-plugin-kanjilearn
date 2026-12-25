@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanji Learn</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main id="app">
+    <div class="kc-loading" role="status" aria-label="Loading">
+      <span class="kc-spinner" aria-hidden="true"></span>
+      <span class="kc-loading-text">Loading…</span>
+    </div>
+  </main>
+  <!-- A module: Firefox sends "Origin: null" for scripts of a sandboxed frame, and 9hub then serves
+       them in a form that only runs as a module. -->
+  <script type="module" src="assets/main.js"></script>
+</body>
+</html>

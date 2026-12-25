@@ -1,0 +1,58 @@
+Kanji Learn: third-party data and media
+=======================================
+
+The files under public/data/ (packaged as data/) are derived from Kanji alive, and
+assets/main.js bundles Preact. Each keeps its own licence.
+
+
+Kanji alive: kanji data, stroke drawings, handwriting videos, radicals
+----------------------------------------------------------------------
+
+Files:    data/index.json, data/kanji/, data/radicals/, data/video/,
+          and the example audio streamed from media.kanjialive.com
+Credit:   Kanji alive, https://kanjialive.com (credits: https://kanjialive.com/credits/)
+Source:   https://github.com/kanjialive/kanji-data-media
+          commit e1e24d39fc43e839948a8c7e99743b0994dedad5
+Licence:  Creative Commons Attribution 4.0 International (CC BY 4.0)
+          https://creativecommons.org/licenses/by/4.0/
+
+Changes made:
+- The language data was converted from CSV to JSON, keeping selected fields,
+  re-ordered by school grade and stroke count, and split into one file per kanji
+  (with its stroke drawings) and one per radical (with its position icons).
+- From the SVG drawings only the path data, viewBox, transforms and fill rule were
+  kept, and stored as JSON. Page backgrounds, metadata and text were removed.
+  Repeated stroke paths are stored once.
+- Only the first historical-derivation frame of the radicals in use was kept.
+- Handwriting videos were renamed by Unicode code point. Their contents are unchanged.
+- Stroke timing files were converted to JSON numbers.
+
+Example audio is not included in this package and is not modified.
+
+Kanji alive does not endorse this plugin.
+
+
+Preact (bundled in assets/main.js, https://preactjs.com)
+--------------------------------------------------------
+
+The MIT License (MIT)
+
+Copyright (c) 2015-present Jason Miller
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
