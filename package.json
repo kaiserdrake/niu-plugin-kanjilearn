@@ -2,6 +2,7 @@
   "name": "niu-plugin-kanjilearn",
   "version": "1.0.0",
   "private": true,
+  "license": "CC-BY-4.0",
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",

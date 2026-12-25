@@ -10,6 +10,7 @@ await rm('dist', { recursive: true, force: true });
 await cp('public', 'dist', { recursive: true });
 await cp('src/style.css', 'dist/assets/style.css');
 if (existsSync('NOTICE')) await cp('NOTICE', 'dist/NOTICE');
+await cp('LICENSE', 'dist/LICENSE');
 // Loaded as a module (see index.html); one file, so nothing else is imported.
 await build({
   entryPoints: ['src/main.tsx'],

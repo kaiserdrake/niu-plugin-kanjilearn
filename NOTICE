@@ -2,7 +2,8 @@ Kanji Learn: third-party data and media
 =======================================
 
 The files under public/data/ (packaged as data/) are derived from Kanji alive, and
-assets/main.js bundles Preact. Each keeps its own licence.
+assets/main.js bundles Preact. Each keeps its own licence. The plugin's own code is
+licensed under CC BY 4.0 (see LICENSE).
 
 
 Kanji alive: kanji data, stroke drawings, handwriting videos, radicals

@@ -56,3 +56,10 @@ Kanji data, stroke drawings, handwriting videos, radicals and example audio are 
   is included in the package, lists every change.
 
 Kanji alive does not endorse this plugin.
+
+## Licence
+
+The plugin's own code and documentation are © kaiserdrake, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see `LICENSE`), the same licence as
+the Kanji alive data. Third-party parts keep their own licences: Kanji alive data and media
+(above), Preact (MIT, see `NOTICE`) and the 9hub plugin SDK archive in `vendor/`.
